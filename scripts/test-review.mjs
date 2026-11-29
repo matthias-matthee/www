@@ -133,7 +133,7 @@ try {
     await page.keyboard.press('Escape');
     assert.equal(await page.getByRole('dialog').count(), 0);
     await visit('/brand/colour/');
-    await page.getByRole('button', { name: 'Copy Saddle #8B4B31' }).click();
+    await page.getByRole('button', { name: 'Copy #8B4B31 Saddle' }).click();
     await page.waitForFunction(() =>
       document.getElementById('copied').textContent.includes('#8B4B31'),
     );
