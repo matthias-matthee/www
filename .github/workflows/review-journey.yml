@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: matthias-matthee/brand
-          ref: fc0e5104f7334748ab585aea6308456f066d5eb9
+          ref: 64ac8be7836f6c3accaefeb5bae42ee1d701125e
           path: brand
       - name: Check out the matching design release
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
