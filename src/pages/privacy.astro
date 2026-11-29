@@ -1,0 +1,48 @@
+---
+import Story from '@matthias-matthee/atelier-ui/Story.astro';
+import { review } from '@matthias-matthee/atelier-ui/paths';
+import pages from '../data/pages.json';
+import type { EditorialPage } from '@matthias-matthee/atelier-ui/paths';
+const live = !review && import.meta.env.PUBLIC_INTAKE_MODE === 'live';
+const base = pages.find((p) => p.slug === 'privacy') as EditorialPage;
+const party = import.meta.env.PUBLIC_PRIVACY_OWNER,
+  email = import.meta.env.PUBLIC_PRIVACY_EMAIL;
+const days = Number(import.meta.env.PUBLIC_RETENTION_DAYS);
+if (
+  live &&
+  (!party ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '') ||
+    !Number.isInteger(days) ||
+    days < 1 ||
+    days > 365)
+)
+  throw new Error(
+    'Live builds require approved privacy owner, contact and retention settings.',
+  );
+const page = live
+  ? {
+      ...base,
+      summary:
+        'How the studio handles an enquiry and the contact details supplied with it.',
+      sections: [
+        {
+          title: 'Purpose and recipients',
+          text:
+            party +
+            ' uses your reply email, brief and selected project to respond to the enquiry. Authorised studio staff can access the private register. Submitting a brief does not subscribe you to marketing.',
+        },
+        {
+          title: 'Retention and contact',
+          text:
+            'Register entries are scheduled for deletion after ' +
+            days +
+            ' days. Contact ' +
+            email +
+            ' to request access, correction or deletion, or ask about correspondence and backup retention.',
+        },
+      ],
+    }
+  : base;
+---
+
+<Story host="www" page={page} />

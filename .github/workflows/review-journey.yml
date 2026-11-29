@@ -1,0 +1,47 @@
+name: Three-site review journey
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out the studio
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: www
+      - name: Check out the matching brand release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: matthias-matthee/brand
+          ref: 64ac8be7836f6c3accaefeb5bae42ee1d701125e
+          path: brand
+      - name: Check out the matching design release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: matthias-matthee/design
+          ref: 82bcfb12da42e6db035a3ae971b989533fe8aa78
+          path: design
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Build each static site for the private review
+        env:
+          PUBLIC_REVIEW: 'true'
+        run: |
+          npm ci --prefix www
+          npm ci --prefix brand
+          npm ci --prefix design
+          npm run build --prefix www
+          ATELIER_MOUNT=/brand npm run build --prefix brand
+          ATELIER_MOUNT=/design npm run build --prefix design
+          node www/scripts/package-review.mjs www/dist brand/dist design/dist www/.review
+      - name: Set up the matching Chromium version
+        working-directory: www
+        run: npx playwright install --with-deps chromium
+      - name: Test mobile and desktop journeys and accessibility
+        working-directory: www
+        run: node scripts/test-review.mjs .review/server/index.js

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "staticSiteName": {
+      "type": "string",
+      "minLength": 3
+    },
+    "staticLocation": {
+      "type": "string"
+    },
+    "storageAccountName": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 24
+    },
+    "storageLocation": {
+      "type": "string"
+    },
+    "functionAppName": {
+      "type": "string",
+      "metadata": {
+        "description": "Existing dedicated Azure Functions v4 application in the deployment resource group with a system-assigned identity."
+      }
+    },
+    "functionRegion": {
+      "type": "string"
+    }
+  },
+  "variables": {
+    "tableName": "StudioEnquiries",
+    "store": "[parameters('storageAccountName')]",
+    "functionId": "[resourceId('Microsoft.Web/sites',parameters('functionAppName'))]",
+    "tableId": "[resourceId('Microsoft.Storage/storageAccounts/tableServices/tables',variables('store'),'default',variables('tableName'))]",
+    "tableRole": "0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Web/staticSites",
+      "apiVersion": "2025-03-01",
+      "name": "[parameters('staticSiteName')]",
+      "location": "[parameters('staticLocation')]",
+      "sku": {
+        "name": "Standard",
+        "tier": "Standard"
+      },
+      "properties": {
+        "allowConfigFileUpdates": true,
+        "stagingEnvironmentPolicy": "Enabled"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('store')]",
+      "location": "[parameters('storageLocation')]",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "allowSharedKeyAccess": false,
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/tableServices/tables",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}/default/{1}',variables('store'),variables('tableName'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts',variables('store'))]"
+      ],
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[format('Microsoft.Storage/storageAccounts/{0}/tableServices/default/tables/{1}',variables('store'),variables('tableName'))]",
+      "name": "[guid(variables('tableId'),variables('functionId'),variables('tableRole'))]",
+      "dependsOn": [
+        "[variables('tableId')]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions',variables('tableRole'))]",
+        "principalId": "[reference(variables('functionId'),'2024-04-01','Full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.Web/staticSites/linkedBackends",
+      "apiVersion": "2025-03-01",
+      "name": "[format('{0}/{1}',parameters('staticSiteName'),parameters('functionAppName'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/staticSites',parameters('staticSiteName'))]"
+      ],
+      "properties": {
+        "backendResourceId": "[variables('functionId')]",
+        "region": "[parameters('functionRegion')]"
+      }
+    }
+  ],
+  "outputs": {
+    "tableEndpoint": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Storage/storageAccounts',variables('store')),'2023-05-01').primaryEndpoints.table]"
+    },
+    "staticHost": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Web/staticSites',parameters('staticSiteName')),'2025-03-01').defaultHostname]"
+    }
+  }
+}

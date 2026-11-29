@@ -1,0 +1,23 @@
+{
+  "kinds": {
+    "general": "General enquiry",
+    "commission": "Bespoke commission",
+    "product": "Catalogue enquiry",
+    "training": "Workshop interest",
+    "collaboration": "Trade or collaboration",
+    "press": "Press and rights",
+    "letters": "Studio letters interest"
+  },
+  "references": {
+    "rowdy-street": "Rowdy Street",
+    "atelier-identity": "The folded identity",
+    "fold-study": "The folded edge",
+    "rivet-study": "The riveted joint",
+    "leather-foundations": "Leather foundations",
+    "private-teaching": "Private group teaching"
+  },
+  "sample": {
+    "email": "studio-review@example.invalid",
+    "message": "Synthetic review brief for the atelier. Please use the selected reference to discuss a folded leather piece."
+  }
+}

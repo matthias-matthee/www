@@ -1,0 +1,35 @@
+---
+import Story from '@matthias-matthee/atelier-ui/Story.astro';
+import pieces from '../../data/pieces.json';
+export function getStaticPaths() {
+  return pieces.map((piece) => ({
+    params: { piece: piece.slug },
+    props: { piece },
+  }));
+}
+const { piece: p } = Astro.props;
+---
+
+<Story
+  host="www"
+  page={{
+    slug: 'catalogue/' + p.slug,
+    section: 'Catalogue · ' + p.status,
+    title: p.title,
+    summary: p.description,
+    image: p.image,
+    caption: p.alt,
+    sections: [
+      { title: 'Material reference', text: p.material + '. ' + p.notes },
+    ],
+    action: {
+      label: 'Enquire about this study',
+      host: 'www',
+      path: '/enquire/?kind=product&ref=' + p.slug,
+    },
+    related: [
+      { label: 'Care and materials', host: 'www', path: '/docs/leather-care/' },
+      { label: 'Back to catalogue', host: 'www', path: '/catalogue/' },
+    ],
+  }}
+/>

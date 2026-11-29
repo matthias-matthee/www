@@ -1,0 +1,574 @@
+[
+  {
+    "slug": "studio",
+    "section": "Studio",
+    "title": "Matthias Matthee",
+    "summary": "A South African designer working across leather accessories, objects and education.",
+    "sections": [
+      {
+        "title": "Material and form",
+        "text": "The studio site brings Matthias’s design and teaching work together. Explore how folds, seams and metal hardware shape the character of an object."
+      },
+      {
+        "title": "Published work",
+        "text": "Rowdy credits Matthias as a collaborator on Rowdy Street. STADIO names him as developer and facilitator of its 2021 Leather Craft short course."
+      }
+    ],
+    "action": {
+      "label": "Explore the portfolio",
+      "host": "design",
+      "path": "/portfolio/"
+    },
+    "related": [
+      {
+        "label": "Learning with Matthias",
+        "host": "www",
+        "path": "/training/"
+      },
+      {
+        "label": "Press and biography",
+        "host": "brand",
+        "path": "/press/"
+      }
+    ]
+  },
+  {
+    "slug": "services",
+    "section": "Studio services",
+    "title": "Work with the atelier",
+    "summary": "Start with the object you have in mind, the way it will be used and the decisions you would like Matthias to help shape.",
+    "sections": [
+      {
+        "title": "Bespoke enquiries",
+        "text": "Describe the intended use, dimensions and finish. An exploratory brief lets the studio assess the work before agreeing a specification."
+      },
+      {
+        "title": "Collaboration and development",
+        "text": "Designers, stylists and creative teams can enquire about accessory development and the role Matthias might play in a project."
+      }
+    ],
+    "action": {
+      "label": "Start a commission brief",
+      "host": "www",
+      "path": "/commission/"
+    },
+    "related": [
+      {
+        "label": "Bespoke leatherwork",
+        "host": "www",
+        "path": "/services/bespoke/"
+      },
+      {
+        "label": "Trade and collaborations",
+        "host": "www",
+        "path": "/trade/"
+      }
+    ]
+  },
+  {
+    "slug": "services/bespoke",
+    "section": "Studio services",
+    "title": "Bespoke leatherwork",
+    "summary": "Use a brief to describe a piece made for a particular person, space or purpose.",
+    "sections": [
+      {
+        "title": "What to bring",
+        "text": "A description of the use, a rough size and your preferred material or colour are enough to start. Reference the catalogue or archive if a detail caught your eye."
+      },
+      {
+        "title": "From brief to scope",
+        "text": "The studio can assess feasibility, discuss materials and agree a written scope and quotation before making starts."
+      }
+    ],
+    "action": {
+      "label": "Commission a piece",
+      "host": "www",
+      "path": "/commission/"
+    },
+    "image": "detail-fold.webp",
+    "caption": "Fold detail from the supplied atelier identity study."
+  },
+  {
+    "slug": "trade",
+    "section": "Collaborations",
+    "title": "Trade and collaborations",
+    "summary": "A starting point for designers, creative teams and organisations interested in working with Matthias.",
+    "sections": [
+      {
+        "title": "A useful introduction",
+        "text": "Describe who the project is for, intended use, quantity if known and timing. Include an existing portfolio reference where relevant."
+      }
+    ],
+    "action": {
+      "label": "Send a collaboration brief",
+      "host": "www",
+      "path": "/enquire/?kind=collaboration"
+    },
+    "related": [
+      {
+        "label": "Rowdy Street project credit",
+        "host": "design",
+        "path": "/portfolio/rowdy-street/"
+      }
+    ]
+  },
+  {
+    "slug": "training",
+    "section": "Training",
+    "title": "Learn leather craft",
+    "summary": "Explore materials and construction with Matthias, credited by STADIO as course developer and facilitator for its 2021 Leather Craft programme.",
+    "sections": [
+      {
+        "title": "Workshop interests",
+        "text": "Start with leather selection, folding, saddle stitching or hardware. Tell the studio the skills you would like to develop and whether you are enquiring for yourself or a group."
+      },
+      {
+        "title": "Availability",
+        "text": "The studio is gathering interest in future teaching. A date, fee, venue and place will be confirmed separately before a booking."
+      }
+    ],
+    "action": {
+      "label": "Register workshop interest",
+      "host": "www",
+      "path": "/enquire/?kind=training&ref=leather-foundations"
+    },
+    "image": "detail-stitch.webp",
+    "caption": "A stitched fold from the atelier identity study.",
+    "source": {
+      "label": "Read the STADIO programme",
+      "url": "https://stadio.ac.za/sites/default/files/SE_Website/2021-07_STADIO_SOF%20SLP_Leather%20Craft_Info%20Pack_v03_web.pdf"
+    },
+    "related": [
+      {
+        "label": "Leather foundations",
+        "host": "www",
+        "path": "/training/leather-foundations/"
+      },
+      {
+        "label": "Private group teaching",
+        "host": "www",
+        "path": "/training/private/"
+      }
+    ]
+  },
+  {
+    "slug": "training/leather-foundations",
+    "section": "Workshop interest",
+    "title": "Leather foundations",
+    "summary": "An enquiry route for people interested in learning basic material selection, hand stitching and edge finishing.",
+    "sections": [
+      {
+        "title": "Topics to discuss",
+        "text": "Use the enquiry to indicate which techniques interest you and any previous hands-on experience. The studio will confirm a suitable format."
+      },
+      {
+        "title": "Before booking",
+        "text": "Wait for the studio to confirm equipment, materials, fees, venue and dates before making arrangements."
+      }
+    ],
+    "action": {
+      "label": "Register interest",
+      "host": "www",
+      "path": "/enquire/?kind=training&ref=leather-foundations"
+    }
+  },
+  {
+    "slug": "training/private",
+    "section": "Workshop interest",
+    "title": "Private teaching",
+    "summary": "Enquire about a leather-craft session for a group, design team or institution.",
+    "sections": [
+      {
+        "title": "Shape the session",
+        "text": "Include group size, experience level and the skill the group hopes to develop. The studio can respond with a proposed scope and practical requirements."
+      }
+    ],
+    "action": {
+      "label": "Enquire about a group session",
+      "host": "www",
+      "path": "/enquire/?kind=training&ref=private-teaching"
+    }
+  },
+  {
+    "slug": "docs",
+    "section": "Studio guides",
+    "title": "Guides and care",
+    "summary": "Practical notes for preparing a brief, discussing measurements and looking after leather.",
+    "sections": [
+      {
+        "title": "Before making",
+        "text": "Use the commissioning guide to describe the function and scale of a piece. A studio discussion can then focus on the decisions that affect construction."
+      }
+    ],
+    "related": [
+      {
+        "label": "Prepare a commission brief",
+        "host": "www",
+        "path": "/docs/commission-guide/"
+      },
+      {
+        "label": "Leather care",
+        "host": "www",
+        "path": "/docs/leather-care/"
+      },
+      {
+        "label": "Measuring a piece",
+        "host": "www",
+        "path": "/docs/measurements/"
+      }
+    ]
+  },
+  {
+    "slug": "docs/commission-guide",
+    "section": "Studio guides",
+    "title": "Prepare a commission brief",
+    "summary": "Describe the problem the piece should solve and the qualities it should retain as it ages.",
+    "sections": [
+      {
+        "title": "Useful details",
+        "text": "Give the approximate size, how the piece will be used, the material or finish you like and any essential timing. Budget and preferred dimensions can remain provisional."
+      },
+      {
+        "title": "Choose an archive reference",
+        "text": "Include the project title if a fold, stitch or fastening in the design archive inspired your enquiry."
+      }
+    ],
+    "action": {
+      "label": "Open a commission brief",
+      "host": "www",
+      "path": "/commission/"
+    }
+  },
+  {
+    "slug": "docs/leather-care",
+    "section": "Studio guides",
+    "title": "Leather care",
+    "summary": "The appropriate care routine depends on the leather, finish and construction of the actual piece.",
+    "sections": [
+      {
+        "title": "Daily handling",
+        "text": "Keep the piece away from prolonged moisture and direct heat. Gently remove loose dust using a soft, dry cloth."
+      },
+      {
+        "title": "Before conditioning",
+        "text": "Follow the maker’s instructions for the specific finish. Ask the studio before applying cleaners or conditioners to an unfamiliar material."
+      }
+    ],
+    "action": {
+      "label": "Ask about a piece",
+      "host": "www",
+      "path": "/enquire/?kind=product"
+    }
+  },
+  {
+    "slug": "docs/measurements",
+    "section": "Studio guides",
+    "title": "Measuring a piece",
+    "summary": "Give width, height and depth in one unit, and say what needs to fit inside or alongside the object.",
+    "sections": [
+      {
+        "title": "Measure intended use",
+        "text": "For bags and accessories, distinguish overall dimensions from usable internal space. For objects intended for a room, describe the surface and available clearance."
+      }
+    ],
+    "action": {
+      "label": "Prepare a brief",
+      "host": "www",
+      "path": "/commission/"
+    }
+  },
+  {
+    "slug": "community",
+    "section": "Community",
+    "title": "The studio community",
+    "summary": "Follow work in progress, explore notes from the atelier and express interest in future events.",
+    "sections": [
+      {
+        "title": "Follow the studio",
+        "text": "The project social channels offer a way to follow the studio between website updates. For workshop or event enquiries, choose the relevant enquiry route."
+      }
+    ],
+    "action": {
+      "label": "Studio letters",
+      "host": "www",
+      "path": "/community/letters/"
+    },
+    "related": [
+      {
+        "label": "Studio events",
+        "host": "www",
+        "path": "/events/"
+      },
+      {
+        "label": "Studio journal",
+        "host": "www",
+        "path": "/journal/"
+      }
+    ]
+  },
+  {
+    "slug": "community/letters",
+    "section": "Community",
+    "title": "Studio letters",
+    "summary": "Register interest in editorial updates about materials, new work and future studio sessions.",
+    "sections": [
+      {
+        "title": "Mailing preferences",
+        "text": "This release records a request for information about future studio letters. Any marketing subscription will need a separate invitation and opt-in."
+      }
+    ],
+    "action": {
+      "label": "Ask about studio letters",
+      "host": "www",
+      "path": "/enquire/?kind=letters"
+    }
+  },
+  {
+    "slug": "events",
+    "section": "Community",
+    "title": "Studio events",
+    "summary": "The studio will publish confirmed sessions here with dates, locations and booking details.",
+    "sections": [
+      {
+        "title": "Future sessions",
+        "text": "There are currently no confirmed public dates in this catalogue. Register workshop interest to discuss the kind of session you would like."
+      }
+    ],
+    "action": {
+      "label": "Explore training",
+      "host": "www",
+      "path": "/training/"
+    }
+  },
+  {
+    "slug": "journal",
+    "section": "Journal",
+    "title": "Studio journal",
+    "summary": "Notes on the materials and decisions that shape a leather object.",
+    "sections": [
+      {
+        "title": "From the workbench",
+        "text": "The first note looks at the relationship between folded leather, a line of stitching and a visible fastening."
+      }
+    ],
+    "related": [
+      {
+        "label": "A fold, a stitch and a rivet",
+        "host": "www",
+        "path": "/journal/fold-stitch-rivet/"
+      }
+    ]
+  },
+  {
+    "slug": "journal/fold-stitch-rivet",
+    "section": "Journal",
+    "title": "A fold, a stitch and a rivet",
+    "summary": "Three small details give the studio identity its material language.",
+    "sections": [
+      {
+        "title": "Fold",
+        "text": "A double-sided shape turns cream and cognac into one continuous surface in the atelier mark. The fold changes how light moves across each face."
+      },
+      {
+        "title": "Stitch and rivet",
+        "text": "Pale thread marks a line of construction. The riveted variation replaces that line with individual brass-coloured points."
+      }
+    ],
+    "image": "workbench-hardware.webp",
+    "caption": "Illustrative study of leather, thread and hardware.",
+    "action": {
+      "label": "Explore the material gallery",
+      "host": "design",
+      "path": "/gallery/"
+    }
+  },
+  {
+    "slug": "collections",
+    "section": "Collections",
+    "title": "Studio collections",
+    "summary": "Browse studio studies by material and construction. Each entry identifies its status and source.",
+    "sections": [
+      {
+        "title": "Material studies",
+        "text": "The opening collection focuses on the fold, the seam and the fastening. The entries are design references for discussion with the atelier."
+      }
+    ],
+    "action": {
+      "label": "Explore material studies",
+      "host": "www",
+      "path": "/collections/material-studies/"
+    }
+  },
+  {
+    "slug": "collections/material-studies",
+    "section": "Collections",
+    "title": "Material studies",
+    "summary": "A small collection of visual references for a bespoke enquiry.",
+    "sections": [
+      {
+        "title": "The collection",
+        "text": "Examine a folded edge or a brass-coloured fastening, then refer to that detail in a commission brief. The catalogue identifies these as concept studies."
+      }
+    ],
+    "action": {
+      "label": "Open the catalogue",
+      "host": "www",
+      "path": "/catalogue/"
+    },
+    "image": "workbench-grain.webp",
+    "caption": "Illustrative leather surface study."
+  },
+  {
+    "slug": "faq",
+    "section": "Studio information",
+    "title": "Frequently asked questions",
+    "summary": "Answers about availability, pricing, bookings and commissioned work.",
+    "sections": [
+      {
+        "title": "How do I buy a piece?",
+        "text": "Catalogue entries display their status. This first edition contains design studies. A confirmed commission requires a written studio quotation."
+      },
+      {
+        "title": "Can I book a workshop?",
+        "text": "Register interest in the training section. The studio will confirm the format, cost and available places before booking."
+      }
+    ],
+    "related": [
+      {
+        "label": "Studio contact",
+        "host": "www",
+        "path": "/contact/"
+      },
+      {
+        "label": "Commission guide",
+        "host": "www",
+        "path": "/docs/commission-guide/"
+      }
+    ]
+  },
+  {
+    "slug": "privacy",
+    "section": "Studio information",
+    "title": "Privacy and enquiries",
+    "summary": "The review site uses fixed synthetic enquiries. A live studio enquiry requires a separately configured private intake.",
+    "sections": [
+      {
+        "title": "Using this review",
+        "text": "The sample form does not invite personal details. It records a synthetic submission key and test reference so a retry can be recognised."
+      },
+      {
+        "title": "Live enquiries",
+        "text": "If live collection is activated, the studio must publish its responsible party, contact details, processing purpose, retention period and request process before opening forms."
+      }
+    ],
+    "related": [
+      {
+        "label": "Privacy requests",
+        "host": "www",
+        "path": "/privacy/request/"
+      }
+    ]
+  },
+  {
+    "slug": "privacy/request",
+    "section": "Studio information",
+    "title": "Privacy requests",
+    "summary": "Contact the studio about access, correction or deletion of information it handles.",
+    "sections": [
+      {
+        "title": "Contact privately",
+        "text": "Use the studio contact channel to identify the request. Do not post identity documents or contact details on public GitHub issues or social comments."
+      }
+    ],
+    "action": {
+      "label": "Studio contact",
+      "host": "www",
+      "path": "/contact/"
+    }
+  },
+  {
+    "slug": "terms",
+    "section": "Studio information",
+    "title": "Terms of use",
+    "summary": "Studio references, imagery and course descriptions are provided for information and enquiries.",
+    "sections": [
+      {
+        "title": "Commissions and bookings",
+        "text": "Scope, price, delivery and booking terms must be confirmed by the studio in writing. Reference images marked as studies are illustrative."
+      },
+      {
+        "title": "Images and credits",
+        "text": "Check the usage notes for supplied brand assets. Third-party collection and course materials remain with their publishers."
+      }
+    ],
+    "related": [
+      {
+        "label": "Brand usage permissions",
+        "host": "brand",
+        "path": "/usage/"
+      }
+    ]
+  },
+  {
+    "slug": "accessibility",
+    "section": "Studio information",
+    "title": "Accessibility",
+    "summary": "The gallery, catalogue and enquiry journey support keyboard navigation and small screens.",
+    "sections": [
+      {
+        "title": "Using the site",
+        "text": "Use the skip link to move past navigation. Gallery controls support arrow keys and Escape. The site respects reduced-motion settings and labels form errors in text."
+      },
+      {
+        "title": "Report a difficulty",
+        "text": "Include the page title, device and the part of the journey you were trying to complete when contacting the studio."
+      }
+    ],
+    "action": {
+      "label": "Studio contact",
+      "host": "www",
+      "path": "/contact/"
+    }
+  },
+  {
+    "slug": "go/commissions",
+    "section": "Commissions",
+    "title": "Commission a leather piece",
+    "summary": "Use the material studies to describe the finish, shape and purpose you have in mind.",
+    "sections": [
+      {
+        "title": "Start with the brief",
+        "text": "A concise first message helps the studio decide what to discuss next. Optional timing and budget can be included when known."
+      }
+    ],
+    "action": {
+      "label": "Begin a commission",
+      "host": "www",
+      "path": "/commission/"
+    },
+    "related": [
+      {
+        "label": "Browse material studies",
+        "host": "www",
+        "path": "/catalogue/"
+      }
+    ]
+  },
+  {
+    "slug": "go/workshops",
+    "section": "Workshop interest",
+    "title": "Workshop enquiries",
+    "summary": "Tell the studio which leather techniques you want to learn.",
+    "sections": [
+      {
+        "title": "Individual or group",
+        "text": "Choose open workshop interest or a private group enquiry. The studio will discuss dates and participation after reviewing interest."
+      }
+    ],
+    "action": {
+      "label": "Explore workshop interest",
+      "host": "www",
+      "path": "/training/"
+    }
+  }
+]

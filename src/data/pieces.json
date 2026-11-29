@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "fold-study",
+    "title": "The folded edge",
+    "family": "Fold",
+    "material": "Leather",
+    "status": "Concept study",
+    "image": "detail-fold.webp",
+    "alt": "Cream leather folds over a cognac face in the atelier mark.",
+    "description": "A cream face turns over a cognac surface. Use this fold as a reference for a bespoke conversation.",
+    "notes": "The image is project-supplied identity artwork. Dimensions, material specification, price and availability are agreed for each commission."
+  },
+  {
+    "slug": "rivet-study",
+    "title": "The riveted joint",
+    "family": "Hardware",
+    "material": "Leather and brass tones",
+    "status": "Concept study",
+    "image": "detail-rivet.webp",
+    "alt": "A brass-coloured rivet set into a dark cognac illustrated leather surface.",
+    "description": "A rounded fastening draws attention to the meeting of two surfaces.",
+    "notes": "This identity detail is a visual reference. Hardware, dimensions, price and construction require a studio specification."
+  }
+]

@@ -1,0 +1,22 @@
+---
+import Layout from '@matthias-matthee/atelier-ui/Layout.astro';
+import { route } from '@matthias-matthee/atelier-ui/paths';
+---
+
+<Layout
+  host="www"
+  title="Page not found"
+  path="/404.html"
+  description="Return to the studio navigation to find your page."
+>
+  <section class="frame story-title">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p class="intro">This address does not match a published page.</p>
+    <div class="actions">
+      <a class="button" href={route('www', '/', 'www')}>
+        Return home →
+      </a>
+    </div>
+  </section>
+</Layout>

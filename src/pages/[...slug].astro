@@ -1,0 +1,13 @@
+---
+import Story from '@matthias-matthee/atelier-ui/Story.astro';
+import type { EditorialPage } from '@matthias-matthee/atelier-ui/paths';
+import data from '../data/pages.json';
+export function getStaticPaths() {
+  return data
+    .filter((page) => page.slug !== 'privacy')
+    .map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const page = Astro.props.page as EditorialPage;
+---
+
+<Story host="www" page={page} />
