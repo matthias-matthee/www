@@ -133,9 +133,9 @@ try {
     await page.keyboard.press('Escape');
     assert.equal(await page.getByRole('dialog').count(), 0);
     await visit('/brand/colour/');
-    await page.getByRole('button', { name: 'Copy Cognac #894729' }).click();
+    await page.getByRole('button', { name: 'Copy #8B4B31 Saddle' }).click();
     await page.waitForFunction(() =>
-      document.getElementById('copied').textContent.includes('#894729'),
+      document.getElementById('copied').textContent.includes('#8B4B31'),
     );
     await visit('/brand/downloads/');
     // Browser navigation is intercepted above; verify the packaged binary with the same server handler.

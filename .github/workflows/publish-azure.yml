@@ -1,5 +1,7 @@
 name: Publish studio to configured Azure environment
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       target:
@@ -10,12 +12,12 @@ permissions:
   contents: read
   id-token: write
 concurrency:
-  group: azure-studio-${{ inputs.target }}
+  group: azure-studio-${{ inputs.target || 'production' }}
   cancel-in-progress: false
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
-    environment: ${{ inputs.target }}
+    environment: ${{ inputs.target || 'production' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
