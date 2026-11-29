@@ -18,7 +18,7 @@ npm run build
 npm test
 ```
 
-The production address is https://www.matthiasmatthee.com/. Review builds use PUBLIC_REVIEW=true. The full private review mounts www at the root, brand under /brand and design under /design.
+The production address is https://www.matthiasmatthee.com/. Merging to `main` runs the protected production deployment workflow; staging and deliberate reruns use workflow dispatch. Review builds use PUBLIC_REVIEW=true. The full private review mounts www at the root, brand under /brand and design under /design.
 
 ## Content and assets
 
@@ -26,7 +26,7 @@ Edit the page records in src/data and the interactive routes in src/pages. The i
 
 ## Brand dependency
 
-The bundled archive vendor/atelier-ui-1.0.1.tgz is the version 1.0.1 release from matthias-matthee/brand, packages/atelier-ui. The SHA-256 is `5d0b615dc33102d27014827bd71b6742267ff75b591f591235d28c88320a248a`. npm ci verifies the npm lockfile integrity before installing it.
+The bundled archive vendor/atelier-ui-1.1.0.tgz is the version 1.1.0 release from matthias-matthee/brand, packages/atelier-ui. The SHA-256 is `0b2f6e20c7020d13855304108c07ce6d002cdec17b5be8cd4cdb0ec9edaa3a65`. npm ci verifies the npm lockfile integrity before installing it.
 
 ## Enquiry API and integration checks
 
