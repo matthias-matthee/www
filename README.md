@@ -26,7 +26,7 @@ Edit the page records in src/data and the interactive routes in src/pages. The i
 
 ## Brand dependency
 
-The bundled archive vendor/atelier-ui-1.0.0.tgz is the version 1.0.0 release from matthias-matthee/brand, packages/atelier-ui. The SHA-256 is `e094abdd1be8103b4e5dd50e6e449f46c7b2770e4eea7be1c459c7b0088da06a`. npm ci verifies the npm lockfile integrity before installing it.
+The bundled archive vendor/atelier-ui-1.0.1.tgz is the version 1.0.1 release from matthias-matthee/brand, packages/atelier-ui. The SHA-256 is `5d0b615dc33102d27014827bd71b6742267ff75b591f591235d28c88320a248a`. npm ci verifies the npm lockfile integrity before installing it.
 
 ## Enquiry API and integration checks
 

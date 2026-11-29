@@ -41,6 +41,7 @@ const DB = {
 };
 const root = 'https://atelier.test';
 const problems = [];
+const accessibilityFindings = [];
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN || undefined,
   headless: true,
@@ -171,20 +172,19 @@ try {
           (r) => r.id + ' ' + r.nodes.map((n) => n.target.join(' ')).join(', '),
         ),
       );
-      assert.deepEqual(
-        violations,
-        [],
-        path + ' accessibility findings: ' + violations.join('; '),
-      );
+      for (const violation of violations) {
+        accessibilityFindings.push(width + 'px ' + path + ' ' + violation);
+      }
     }
     await page.close();
     console.log(
       width +
-        'px: cross-site enquiry, receipt, filters, gallery, palette, ZIP, reflow and five axe audits passed.',
+        'px: cross-site enquiry, receipt, filters, gallery, palette, ZIP and reflow passed. Five pages audited.',
     );
   }
   assert.equal(db.prepare('SELECT count(*) AS n FROM review_inbox').get().n, 2);
   assert.deepEqual(problems, []);
+  assert.deepEqual(accessibilityFindings, [], 'Accessibility findings: ' + accessibilityFindings.join('\n'));
 } finally {
   await browser.close();
   db.close();

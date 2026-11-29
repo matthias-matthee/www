@@ -17,13 +17,13 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: matthias-matthee/brand
-          ref: fd605c9a45fe827dfc2b84b69c677b0197ecd5cf
+          ref: fc0e5104f7334748ab585aea6308456f066d5eb9
           path: brand
       - name: Check out the matching design release
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: matthias-matthee/design
-          ref: d05c5603079e10f28956860daacd246f178eb957
+          ref: 82bcfb12da42e6db035a3ae971b989533fe8aa78
           path: design
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
