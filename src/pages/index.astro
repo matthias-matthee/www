@@ -1,0 +1,108 @@
+---
+import Layout from '@matthias-matthee/atelier-ui/Layout.astro';
+import Cards from '@matthias-matthee/atelier-ui/Cards.astro';
+import { route, type Host } from '@matthias-matthee/atelier-ui/paths';
+const go = (h: Host, p: string) => route(h, p, 'www');
+const media = (file: string) => go('www', '/media/' + file);
+const selections = [
+  {
+    href: go('www', '/catalogue/fold-study/'),
+    label: 'Catalogue · Material study',
+    title: 'The folded edge',
+    src: media('detail-fold.webp'),
+    alt: 'Curved cream and cognac surfaces from the folded atelier mark.',
+  },
+  {
+    href: go('design', '/portfolio/rowdy-street/'),
+    label: 'Portfolio · Collaboration',
+    title: 'Rowdy Street',
+    src: media('workbench-grain.webp'),
+    alt: 'Illustrative leather grain study. The actual collection is published by Rowdy.',
+    text: 'A credited accessories collaboration. View the original collection at Rowdy.',
+  },
+  {
+    href: go('www', '/training/'),
+    label: 'Training · Leather craft',
+    title: 'At the workbench',
+    src: media('workbench-hardware.webp'),
+    alt: 'Illustrative arrangement of leatherworking materials.',
+    text: 'Explore workshop interests and private group teaching.',
+  },
+];
+---
+
+<Layout
+  host="www"
+  title="The leather atelier"
+  description="Explore Matthias Matthee’s leather design, material studies, collaborations and teaching. Start a bespoke commission enquiry."
+  path="/"
+>
+  <section class="frame hero">
+    <div>
+      <p class="eyebrow">South African leather design</p>
+      <h1>
+        The leather
+        <br />
+        <em>atelier.</em>
+      </h1>
+      <p class="intro">
+        Explore the materials, pieces and collaborations behind Matthias
+        Matthee’s work.
+      </p>
+      <div class="actions">
+        <a class="button" href={go('www', '/catalogue/')}>
+          Explore the catalogue <span aria-hidden="true">→</span>
+        </a>
+        <a class="text-link" href={go('design', '/portfolio/')}>
+          View portfolio ↗
+        </a>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <picture>
+        <source
+          media="(max-width:650px)"
+          srcset={media('hero-workbench-mobile.webp')}
+        />
+        <source
+          media="(max-width:1050px)"
+          srcset={media('hero-workbench-768.webp')}
+        />
+        <img
+          src={media('hero-workbench.webp')}
+          alt="A sculptural cognac leather fold on a sunlit workbench with brass rivets and cream thread."
+          fetchpriority="high"
+          width="1440"
+          height="960"
+        />
+      </picture>
+      <figcaption>
+        <span>Workbench, cognac leather and brass</span>
+        <span>Illustrative material study</span>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="frame band">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">From the studio</p>
+        <h2>Selected work</h2>
+      </div>
+      <a class="text-link" href={go('design', '/gallery/')}>
+        Open the gallery ↗
+      </a>
+    </div>
+    <Cards items={selections} />
+  </section>
+  <section class="invite">
+    <div class="frame">
+      <div>
+        <h2>Commission a leather piece</h2>
+        <p>Start with the object, its purpose and a detail you like.</p>
+      </div>
+      <a class="ghost" href={go('www', '/commission/')}>
+        Start a brief ↗
+      </a>
+    </div>
+  </section>
+</Layout>

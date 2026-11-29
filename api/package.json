@@ -1,0 +1,16 @@
+{
+  "name": "matthias-matthee-private-intake",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/functions.mjs",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/functions": "4.17.1",
+    "@azure/data-tables": "13.3.2",
+    "@azure/identity": "4.14.1"
+  }
+}

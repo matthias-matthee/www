@@ -1,0 +1,211 @@
+---
+import Layout from '@matthias-matthee/atelier-ui/Layout.astro';
+import { route, review, instagram } from '@matthias-matthee/atelier-ui/paths';
+import definitions from '../../api/shared/intake.json';
+const { commission = false } = Astro.props;
+const mode = review
+  ? 'sample'
+  : import.meta.env.PUBLIC_INTAKE_MODE === 'live'
+    ? 'live'
+    : 'closed';
+const title = commission ? 'Commission a piece' : 'Studio enquiry';
+const sample = definitions.sample;
+---
+
+<Layout
+  host="www"
+  title={title}
+  path={commission ? '/commission/' : '/enquire/'}
+  description="Send the studio a project-specific brief or examine the private synthetic review journey."
+>
+  <div class="frame story-head">
+    <p class="crumb">
+      <a href={route('www', '/', 'www')}>Studio</a> / Enquiries
+    </p>
+    <div class="story-title">
+      <p class="eyebrow">Bespoke &amp; studio enquiries</p>
+      <h1>{title}</h1>
+      <p class="intro">
+        Tell the studio about the work, the detail that inspired you and the
+        outcome you have in mind.
+      </p>
+    </div>
+  </div>
+  <section class="frame band">
+    <div
+      class="form-box"
+      data-mode={mode}
+      data-initial={commission ? 'commission' : 'general'}
+    >
+      {mode === 'closed' ? (
+        <>
+          <h2>Contact Matthias</h2>
+          <p class="notice">
+            Online intake is awaiting studio activation. Contact Matthias
+            directly for a live enquiry.
+          </p>
+          <a class="button" href={instagram}>
+            Contact on Instagram ↗
+          </a>
+        </>
+      ) : (
+        <>
+          {mode === 'sample' && (
+            <p class="notice">
+              <strong>Private preview.</strong> Send the supplied sample brief
+              to a test inbox. Personal details are disabled.
+            </p>
+          )}
+          <form id="brief">
+            <label class="field">
+              Enquiry type
+              <select id="kind" name="kind" required>
+                {Object.entries(definitions.kinds).map(([value, name]) => (
+                  <option value={value}>{name}</option>
+                ))}
+              </select>
+            </label>
+            <label class="field">
+              Project or item reference
+              <select id="ref" name="ref">
+                <option value="">No reference</option>
+                {Object.entries(definitions.references).map(([value, name]) => (
+                  <option value={value}>{name}</option>
+                ))}
+              </select>
+            </label>
+            <label class="field">
+              Reply email
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                maxlength="254"
+                autocomplete={mode === 'sample' ? 'off' : 'email'}
+                readonly={mode === 'sample'}
+                value={mode === 'sample' ? sample.email : ''}
+              />
+            </label>
+            <label class="field">
+              Your brief
+              <textarea
+                id="message"
+                name="message"
+                required
+                minlength="12"
+                maxlength="2000"
+                readonly={mode === 'sample'}
+              >{mode==='sample'?sample.message:''}</textarea>
+            </label>
+            <label class="checks">
+              <input type="checkbox" id="notice" required />
+              <span>
+                {mode === 'sample'
+                  ? 'I understand this is a synthetic test submission.'
+                  : 'I have read the enquiry privacy notice.'}{' '}
+                <a href={route('www', '/privacy/', 'www')}>Privacy notice</a>
+              </span>
+            </label>
+            <p id="problem" role="alert"></p>
+            <button class="button" type="submit">
+              {mode === 'sample' ? 'Send sample brief' : 'Send enquiry'}{' '}
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <div
+            id="receipt"
+            class="sample-result"
+            hidden
+            aria-live="polite"
+            tabindex="-1"
+          >
+            <h2 id="receipt-title">Enquiry received</h2>
+            <p id="receipt-text"></p>
+            <a class="text-link" href={route('design', '/portfolio/', 'www')}>
+              Return to the portfolio ↗
+            </a>
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+  <script>
+    const box = document.querySelector<HTMLElement>('[data-mode]')!;
+    const form = document.querySelector<HTMLFormElement>('#brief');
+    if (form) {
+      const kind = form.querySelector<HTMLSelectElement>('#kind')!;
+      const ref = form.querySelector<HTMLSelectElement>('#ref')!;
+      const params = new URLSearchParams(location.search);
+      const choices = (select: HTMLSelectElement, value: string) =>
+        Array.from(select.options).some((option) => option.value === value);
+      const requested = params.get('kind') || box.dataset.initial || 'general';
+      if (choices(kind, requested)) kind.value = requested;
+      const reference = params.get('project') || params.get('ref') || '';
+      if (choices(ref, reference)) ref.value = reference;
+      const button = form.querySelector<HTMLButtonElement>(
+        'button[type="submit"]',
+      )!;
+      const error = document.querySelector('#problem')!;
+      let key = crypto.randomUUID();
+      let previous = '';
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (button.disabled || !form.reportValidity()) return;
+        const fields = new FormData(form);
+        const data = {
+          kind: fields.get('kind'),
+          ref: fields.get('ref'),
+          email: fields.get('email'),
+          message: fields.get('message'),
+          noticeAccepted: true,
+          noticeVersion: '2026-11-29',
+        };
+        const signature = JSON.stringify(data);
+        if (previous && signature !== previous) key = crypto.randomUUID();
+        previous = signature;
+        button.disabled = true;
+        error.textContent = '';
+        try {
+          const response = await fetch('/api/enquiries', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Idempotency-Key': key,
+            },
+            body: signature,
+          });
+          const result = await response.json();
+          if (!response.ok || !result.reference)
+            throw new Error(
+              response.status === 429
+                ? 'Too many requests. Please wait before trying again.'
+                : 'The studio could not confirm receipt. Please try again.',
+            );
+          const receipt = document.querySelector<HTMLElement>('#receipt')!;
+          form.hidden = true;
+          receipt.hidden = false;
+          document.querySelector('#receipt-title')!.textContent =
+            box.dataset.mode === 'sample'
+              ? 'Sample brief received'
+              : 'Enquiry received';
+          document.querySelector('#receipt-text')!.textContent =
+            (box.dataset.mode === 'sample'
+              ? 'The test inbox recorded your sample. Reference '
+              : 'Your studio reference is ') +
+            result.reference +
+            '.';
+          receipt.focus();
+        } catch (err) {
+          error.textContent =
+            err instanceof Error &&
+            !err.message.toLowerCase().includes('json') &&
+            !err.message.toLowerCase().includes('fetch')
+              ? err.message
+              : 'Receipt could not be confirmed. Please try again.';
+          button.disabled = false;
+        }
+      });
+    }
+  </script>
+</Layout>

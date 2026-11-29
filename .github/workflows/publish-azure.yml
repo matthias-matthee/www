@@ -1,0 +1,61 @@
+name: Publish studio to configured Azure environment
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [staging, production]
+        required: true
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: azure-studio-${{ inputs.target }}
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment: ${{ inputs.target }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm ci --prefix api
+      - run: npm run build && npm test && npm test --prefix api
+        env:
+          PUBLIC_INTAKE_MODE: ${{ vars.INTAKE_FRONTEND_MODE }}
+          PUBLIC_PRIVACY_OWNER: ${{ vars.STUDIO_PRIVACY_OWNER }}
+          PUBLIC_PRIVACY_EMAIL: ${{ vars.STUDIO_PRIVACY_EMAIL }}
+          PUBLIC_RETENTION_DAYS: ${{ vars.STUDIO_RETENTION_DAYS }}
+      - name: Verify deployment configuration
+        env:
+          TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+          APP: ${{ vars.AZURE_FUNCTION_APP }}
+        run: test -n "$TOKEN" && test -n "$RG" && test -n "$APP"
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Package and deploy the previously linked Function
+        working-directory: api
+        env:
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+          APP: ${{ vars.AZURE_FUNCTION_APP }}
+        run: |
+          npm prune --omit=dev
+          zip -q -r "$RUNNER_TEMP/atelier-api.zip" src shared node_modules package.json package-lock.json host.json
+          az functionapp deployment source config-zip --resource-group "$RG" --name "$APP" --src "$RUNNER_TEMP/atelier-api.zip" --output none
+      - name: Publish prebuilt site
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9
+        with:
+          action: upload
+          app_location: dist
+          output_location: ''
+          skip_app_build: true
+          skip_api_build: true
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
